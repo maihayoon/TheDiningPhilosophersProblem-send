@@ -1,0 +1,43 @@
+Dining Philosophers Synchronization Explanation
+
+The program starts with five philosophers and five forks. Each philosopher runs on a separate Java Thread.
+
+Every philosopher repeatedly performs the required cycle:
+1. Think for a random time up to 5 seconds.
+2. Try to take the first fork every 100 milliseconds until successful.
+3. Wait a random time up to 1 second.
+4. Try to take the second fork every 100 milliseconds until successful.
+5. Eat for a random time up to 1 second.
+6. Release both forks and return to thinking.
+
+Deadlock prevention:
+The implementation prevents deadlock by forcing all philosophers to take forks in a single global order.
+Each fork has an id. A philosopher always tries to take the fork with the smaller id first, and only then the fork with the larger id.
+Because all threads follow the same order, a circular wait cannot be created. Circular wait is one of the necessary conditions for deadlock, so removing it prevents deadlock.
+
+Fork synchronization:
+Each fork exposes synchronized methods:
+- tryTake(philosopherId)
+- release(philosopherId)
+- forceRelease()
+
+Only one philosopher can hold a fork at a time, because tryTake is synchronized and checks whether the fork is already held.
+
+Livelock prevention:
+The philosophers do not continuously release and retake forks in response to each other. A philosopher waits 100 milliseconds between attempts, and all philosophers follow the same fork ordering rule.
+This avoids the repeated "everyone moves but no one progresses" behavior that characterizes livelock.
+
+Visual requirements:
+The Swing interface draws philosophers, plates, and forks.
+Philosopher colors change according to state:
+- Thinking
+- Waiting for first fork
+- Waiting for second fork
+- Eating
+
+Forks also change color when held and move closer to the philosopher that is holding them.
+Next to each philosopher the UI shows the current state and how many times the philosopher has eaten.
+
+Required additions:
+The interface includes checkboxes for selecting one or more philosophers and a button for stopping them.
+It also includes an "Add philosopher" button. The simulation starts with 5 philosophers and can add up to 2 more, for a maximum of 7 philosophers.
